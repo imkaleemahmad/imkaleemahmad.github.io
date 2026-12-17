@@ -2,7 +2,7 @@
 layout: about
 title: About
 permalink: /
-subtitle: "\"Innovatio Ad Futurum - (Innovation for the Future).\""
+subtitle: '"Innovatio Ad Futurum - (Innovation for the Future)."'
 seo_description: Kaleem Ahmad — M.S. student and Research Assistant at WINLab, Yeungnam University. Research in computer vision, medical imaging, biomedical signal processing, multimodal learning, and trustworthy, efficient AI for healthcare.
 
 profile:
@@ -15,7 +15,7 @@ profile:
   #   <p>Your City, State 12345</p>
 
 news: false # includes a list of news items
-latest_posts: false  # includes a list of the newest posts
+latest_posts: false # includes a list of the newest posts
 selected_papers: true # includes a list of papers marked as "selected={true}"
 social: true # includes social icons at the bottom of the page
 ---

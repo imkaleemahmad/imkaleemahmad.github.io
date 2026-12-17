@@ -11,7 +11,12 @@
     <tr>
       <td class="p-1 pr-2 font-weight-bold">
         {% assign label_words = content[0] | replace: '_', ' ' | split: ' ' %}
-        <b>{% for word in label_words %}{{ word | capitalize }}{% unless forloop.last %}{{ " " }}{% endunless %}{% endfor %}</b>
+        <b>
+          {%- for word in label_words -%}
+            {{- word | capitalize -}}
+            {%- unless forloop.last %}{{ ' ' }}{% endunless -%}
+          {%- endfor -%}
+        </b>
       </td>
       <td class="p-1 pl-2 font-weight-light text">
         {% if content[0] == 'url' %}

@@ -32,9 +32,7 @@
       "studyType": "M.S.",
       "startDate": "2026-03-01",
       "endDate": "",
-      "courses": [
-        "WINLab · Advisor: Prof. Sung Won Kim"
-      ]
+      "courses": ["WINLab · Advisor: Prof. Sung Won Kim"]
     },
     {
       "institution": "The University of Agriculture, Peshawar",
@@ -44,9 +42,7 @@
       "studyType": "B.S.",
       "startDate": "2020-10-01",
       "endDate": "2024-09-01",
-      "courses": [
-        "Thesis: Prompt-Driven Image Analysis"
-      ]
+      "courses": ["Thesis: Prompt-Driven Image Analysis"]
     }
   ],
   "work": [
@@ -173,16 +169,12 @@
     {
       "name": "Frameworks & MLOps",
       "icon": "fa-solid fa-cubes",
-      "keywords": [
-        "PyTorch, TensorFlow, Hugging Face, MONAI, OpenCV, Docker, AWS & CI/CD"
-      ]
+      "keywords": ["PyTorch, TensorFlow, Hugging Face, MONAI, OpenCV, Docker, AWS & CI/CD"]
     },
     {
       "name": "Data & Development",
       "icon": "fa-solid fa-code",
-      "keywords": [
-        "Python, C++, SQL, Apache Spark, NumPy, Pandas, scikit-learn, Git & LaTeX"
-      ]
+      "keywords": ["Python, C++, SQL, Apache Spark, NumPy, Pandas, scikit-learn, Git & LaTeX"]
     }
   ],
   "interests": [

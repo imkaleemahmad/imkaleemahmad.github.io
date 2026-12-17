@@ -51,12 +51,11 @@ layout: default
 
     <!-- Latest posts -->
     {% if page.latest_posts %}
-    <h2>
-      <a href="{{ '/blog/' | relative_url }}" style="color: inherit">latest posts</a>
-    </h2>
-    {% include latest_posts.liquid %}
-  {% endif %}
-
+      <h2>
+        <a href="{{ '/blog/' | relative_url }}" style="color: inherit">latest posts</a>
+      </h2>
+      {% include latest_posts.liquid %}
+    {% endif %}
 
     <!-- Selected papers -->
     {% if page.selected_papers %}
@@ -86,24 +85,24 @@ layout: default
         </div>
         <script>
           (function () {
-            var dateEl = document.getElementById("live-kst-date");
-            var dateSepEl = document.getElementById("live-kst-date-sep");
-            var clockEl = document.getElementById("live-kst-clock");
-            var clockSepEl = document.getElementById("live-kst-clock-sep");
-            if (!clockEl || typeof Intl === "undefined" || !Intl.DateTimeFormat) return;
+            var dateEl = document.getElementById('live-kst-date');
+            var dateSepEl = document.getElementById('live-kst-date-sep');
+            var clockEl = document.getElementById('live-kst-clock');
+            var clockSepEl = document.getElementById('live-kst-clock-sep');
+            if (!clockEl || typeof Intl === 'undefined' || !Intl.DateTimeFormat) return;
 
-            var dateFmt = new Intl.DateTimeFormat("en-US", {
-              timeZone: "Asia/Seoul",
-              weekday: "short",
-              month: "short",
-              day: "numeric",
+            var dateFmt = new Intl.DateTimeFormat('en-US', {
+              timeZone: 'Asia/Seoul',
+              weekday: 'short',
+              month: 'short',
+              day: 'numeric',
             });
-            var timeFmt = new Intl.DateTimeFormat("en-US", {
-              timeZone: "Asia/Seoul",
-              hour: "2-digit",
-              minute: "2-digit",
-              second: "2-digit",
-              hourCycle: "h23",
+            var timeFmt = new Intl.DateTimeFormat('en-US', {
+              timeZone: 'Asia/Seoul',
+              hour: '2-digit',
+              minute: '2-digit',
+              second: '2-digit',
+              hourCycle: 'h23',
             });
 
             if (dateEl) dateEl.hidden = false;
@@ -115,7 +114,7 @@ layout: default
               var now = new Date();
               if (dateEl) dateEl.textContent = dateFmt.format(now);
               clockEl.textContent = timeFmt.format(now);
-              clockEl.setAttribute("datetime", now.toISOString());
+              clockEl.setAttribute('datetime', now.toISOString());
               setTimeout(tick, 1000 - (now.getTime() % 1000));
             }
 

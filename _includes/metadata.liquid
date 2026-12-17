@@ -38,7 +38,7 @@
     {{ title }}
   {%- endif -%}
 </title>
-{% assign meta_description = page.seo_description | default: page.description | default: site.description | strip | replace: "\n", " " %}
+{% assign meta_description = page.seo_description | default: page.description | default: site.description | strip | replace: '\n', ' ' %}
 <meta name="author" content="{{ author_name }}">
 <meta name="description" content="{{ meta_description | escape }}">
 {% if page.keywords or site.keywords %}
@@ -61,8 +61,8 @@
     {% capture og_title %}{{ page.title }} | {{ title }}{% endcapture %}
   {% endif %}
   {% assign raw_og_image = page.og_image | default: site.og_image %}
-  {% assign resolved_og_image = "" %}
-  {% if raw_og_image and raw_og_image != "" %}
+  {% assign resolved_og_image = '' %}
+  {% if raw_og_image and raw_og_image != '' %}
     {% if raw_og_image contains '://' %}
       {% assign resolved_og_image = raw_og_image %}
     {% else %}
@@ -75,7 +75,7 @@
   <meta property="og:title" content="{{ og_title | escape }}">
   <meta property="og:url" content="{{ page.url | prepend: site.baseurl | prepend: site.url | remove_first: 'index.html' }}">
   <meta property="og:description" content="{{ meta_description | escape }}">
-  {% if resolved_og_image != "" %}
+  {% if resolved_og_image != '' %}
     <meta property="og:image" content="{{ resolved_og_image }}">
     <meta property="og:image:alt" content="{{ author_name | escape }}">
   {% endif %}
@@ -85,7 +85,7 @@
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="{{ og_title | escape }}">
   <meta name="twitter:description" content="{{ meta_description | escape }}">
-  {% if resolved_og_image != "" %}
+  {% if resolved_og_image != '' %}
     <meta name="twitter:image" content="{{ resolved_og_image }}">
   {% endif %}
   {% if site.x_username %}

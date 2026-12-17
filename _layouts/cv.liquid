@@ -78,14 +78,22 @@ layout: default
           {% if data[0] == 'meta' or data[1].size == 0 %} {% continue %} {% endif %}
           {% assign section_title = data[0] | capitalize %}
           {% case data[0] %}
-            {% when 'basics' %}{% assign section_title = 'Overview' %}
-            {% when 'work' %}{% assign section_title = 'Experience' %}
-            {% when 'projects' %}{% assign section_title = 'Research Projects' %}
-            {% when 'awards' %}{% assign section_title = 'Awards & Scholarships' %}
-            {% when 'volunteer' %}{% assign section_title = 'Academic Service' %}
-            {% when 'skills' %}{% assign section_title = 'Technical Skills' %}
-            {% when 'certificates' %}{% assign section_title = 'Certifications' %}
-            {% when 'interests' %}{% assign section_title = 'Research Interests' %}
+            {% when 'basics' -%}
+              {%- assign section_title = 'Overview' %}
+            {% when 'work' -%}
+              {%- assign section_title = 'Experience' %}
+            {% when 'projects' -%}
+              {%- assign section_title = 'Research Projects' %}
+            {% when 'awards' -%}
+              {%- assign section_title = 'Awards & Scholarships' %}
+            {% when 'volunteer' -%}
+              {%- assign section_title = 'Academic Service' %}
+            {% when 'skills' -%}
+              {%- assign section_title = 'Technical Skills' %}
+            {% when 'certificates' -%}
+              {%- assign section_title = 'Certifications' %}
+            {% when 'interests' -%}
+              {%- assign section_title = 'Research Interests' %}
           {% endcase %}
           <a class="anchor" id="{{ data[0] }}"></a>
           <div class="card mt-3 p-3">
@@ -123,9 +131,7 @@ layout: default
           </div>
         {% endfor %}
       </div>
-      <p class="cv-request-note">
-        The full PDF version is available upon request via <a href="mailto:{{ site.email | encode_email }}">email</a>.
-      </p>
+      <p class="cv-request-note">The full PDF version is available upon request via <a href="mailto:{{ site.email | encode_email }}">email</a>.</p>
     </article>
   </div>
 {% endunless %}

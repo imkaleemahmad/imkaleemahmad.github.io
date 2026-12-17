@@ -1,7 +1,9 @@
 {% if site.footer_fixed %}
   <footer class="fixed-bottom" role="contentinfo">
     <div class="container mt-0">
-      {{ site.first_name }}{% if site.middle_name %} {{ site.middle_name }}{% endif %} {{ site.last_name }}
+      {{ site.first_name -}}
+      {%- if site.middle_name %} {{ site.middle_name }}{% endif %}
+      {{ site.last_name }}
       {% if site.last_updated %}
         | Last Updated: {{ 'now' | date: '%B %d, %Y' }}
       {% endif %}
@@ -14,7 +16,9 @@
     {% endif %}
 
     <div class="container">
-      {{ site.first_name }}{% if site.middle_name %} {{ site.middle_name }}{% endif %} {{ site.last_name }}
+      {{ site.first_name -}}
+      {%- if site.middle_name %} {{ site.middle_name }}{% endif %}
+      {{ site.last_name }}
       {% if site.last_updated %}
         | Last Updated: {{ 'now' | date: '%B %d, %Y' }}
       {% endif %}
