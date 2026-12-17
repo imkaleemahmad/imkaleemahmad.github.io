@@ -8,42 +8,18 @@ middle_name:
 last_name: Ahmad
 email: imkaleemahmad@gmail.com
 description: > # the ">" symbol means to ignore newlines until "footer_text:"
-  Data & Artificial Intelligence Engineer from Pakistan, passionate about building intelligent systems and sharing open-source innovations. Explore my projects, publications, and contributions to the artificial intelligence community.
+  M.S. student and Research Assistant at WINLab, Yeungnam University. Research in computer vision, medical imaging, biomedical signal processing, multimodal learning, and trustworthy, efficient AI for healthcare.
 
 footer_text: >
 #  Powered by <a href="https://jekyllrb.com/" target="_blank">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio">al-folio</a> theme.
 #  Hosted by <a href="https://pages.github.com/" target="_blank">GitHub Pages</a>.
 #  Photos from <a href="https://unsplash.com" target="_blank">Unsplash</a>.
 keywords: >
-  kaleem, kaleem ahmad, kaleemahmad, kaleem_ahmad, kaleem peshawar, kaleem pakistan, ahmad pakistan,
-  kaleem ahmad ai, kaleem ahmad researcher, kaleem ahmad portfolio, kaleem ahmad github, kaleem ahmad google scholar,
-  data & ai engineer, data scientist pakistan, computer vision researcher, medical imaging researcher,
-  generative ai engineer, multimodal ai, large multimodal models, vision-language models, cross-modal learning,
-  prompt-driven image analysis, arxiv 2509.08489, arxiv preprint, research publications, academic website,
-  computer vision, cv, deep learning, dl, machine learning, ml, artificial intelligence, ai,
-  segmentation, detection, inpainting, interpretation, explainable ai, xai, trustworthy ai,
-  healthcare ai, clinical ai, neuroimaging, ct angiography, neurovascular segmentation,
-  intracranial artery segmentation, segformer, segformer-b0, transformer models,
-  groundingdino, sam, stable diffusion, diffusion models, vae, gan, transformers,
-  nystagmus detection, ocular pathology, scleral analysis, rap metric, mrl metric,
-  real-time 3d face reconstruction, 3ddfa, aflw2000-3d, webgl, webgl studio,
-  synthetic data generation, gdpr compliant synthetic data, xero api integration,
-  predictive analytics, time series forecasting, anomaly detection,
-  pytorch, tensorflow, keras, python, r, c++, javascript, typescript, node.js, express,
-  numpy, pandas, spark, hadoop, etl, batch etl, streaming etl, data warehousing, sql, nosql,
-  postgresql, mongodb, plotly, matplotlib, seaborn, tableau, power bi, streamlit, dash,
-  docker, kubernetes, ci/cd, github actions, jenkins, ansible, aws, azure, gcp, cloud ml,
-  edge ai, on-device inference, model optimization,
-  university of agriculture peshawar, institute of computer sciences & information technology,
-  university of bradford teaching assistant, demolytics ltd, data dive ltd, britanalytics,
-  orcid 0009-0001-8788-3672, google scholar duxjikaaaaaj, researchgate kaleem-ahmad-9,
-  pakistan ai researcher, peshawar ai, academic portfolio, personal website, resume online,
-  publications page, projects, open-source, github repositories,
-  prompt engineering, multimodal prompts, medical image segmentation, computer vision healthcare
+  kaleem ahmad, winlab, yeungnam university, computer vision, medical imaging, biomedical signal processing, ecg classification, multimodal learning, trustworthy ai, efficient edge ai, healthcare ai
 lang: en # the language of your site (for example: en, fr, cn, ru, etc.)
-icon: 🧑‍💻 # the emoji used as the favicon (alternatively, provide image name in /assets/img/)
+icon: # custom circular PNG favicons are configured in _includes/head/custom.html
 
-url: https://imkaleemahmad.github.io # the base hostname & protocol for your site
+url: https://kaleem.is-a.dev # the base hostname & protocol for your site
 baseurl: # the subpath of your site, e.g. /blog/. Leave blank for root
 last_updated: true # set to true if you want to display last updated in the footer
 impressum_path: # set to path to include impressum link in the footer, use the same path as permalink in a page, helps to conform with EU GDPR
@@ -91,7 +67,7 @@ max_width: 1024px
 # see https://schema.org/docs/faq.html for more information
 serve_og_meta: true # Include Open Graph meta tags in the HTML head
 serve_schema_org: true # Include Schema.org in the HTML head
-og_image: /assets/img/og/site-card.jpg # The site-wide (default for all links) Open Graph preview image
+og_image: /assets/img/Picture_Square.jpg # The site-wide (default for all links) Open Graph preview image
 
 # -----------------------------------------------------------------------------
 # Social integration
@@ -122,7 +98,7 @@ pinterest_id: # your pinterest id
 publons_id: # your ID on Publons
 quora_username: # your Quora username
 research_gate_profile: Kaleem-Ahmad-9 # your profile on ResearchGate
-scholar_userid: DuxJikAAAAJ # your Google Scholar ID
+scholar_userid: "-DuxJikAAAAJ" # your Google Scholar ID
 scopus_id: # your profile on Scopus
 semanticscholar_id: # your Semantic Scholar ID
 spotify_id: # your spotify id
@@ -166,7 +142,7 @@ lsi: false # produce an index for related posts
 
 # Pagination
 pagination:
-  enabled: true
+  enabled: false
 
 related_blog_posts:
   enabled: true
@@ -194,13 +170,7 @@ disqus_shortname: al-folio # put your disqus shortname
 # External sources.
 # If you have blog posts published on medium.com or other external sources,
 # you can display them in your blog by adding a link to the RSS feed.
-external_sources:
-  - name: medium.com
-    rss_url: https://medium.com/@al-folio/feed
-  - name: Google Blog
-    posts:
-      - url: https://blog.google/technology/ai/google-gemini-update-flash-ai-assistant-io-2024/
-        published_date: 2024-05-14
+external_sources: []
 
 # -----------------------------------------------------------------------------
 # Newsletter
@@ -219,14 +189,14 @@ collections:
   news:
     defaults:
       layout: post
-    output: true
+    output: false
     permalink: /:collection/:title/
   projects:
-    output: true
+    output: false
     permalink: /:collection/:title/
 
 announcements:
-  enabled: true
+  enabled: false
   scrollable: true # adds a vertical scroll bar if there are more than 3 news items
   limit: 5 # leave blank to include all the news in the `_news` folder
 
@@ -270,9 +240,24 @@ exclude:
   - package.json
   - package-lock.json
   - _pages/about_einstein.md
+  - _pages/blog.md
+  - _pages/dropdown.md
+  - _pages/news.md
+  - _pages/profiles.md
+  - _pages/projects.md
+  - _pages/repositories.md
+  - _pages/teaching.md
+  - _posts/
   - purgecss.config.js
   - README.md
   - readme_preview/
+  - requirements.txt
+  - assets/audio/
+  - assets/video/
+  - assets/jupyter/
+  - assets/plotly/
+  - assets/html/
+  - assets/bibliography/
   - vendor
 keep_files:
   - CNAME
@@ -282,7 +267,6 @@ keep_files:
 plugins:
   - jekyll-archives
   - jekyll-email-protect
-  - jekyll-feed
   - jekyll-get-json
   - jekyll-imagemagick
   - jekyll-jupyter-notebook
@@ -321,7 +305,7 @@ jekyll-minifier:
 # -----------------------------------------------------------------------------
 
 jekyll-archives:
-  enabled: [year, tags, categories] # enables year, tag and category archives (remove if you need to disable one of them).
+  enabled: [] # disables unused blog archive pages
   layouts:
     year: archive-year
     tag: archive-tag
@@ -366,10 +350,10 @@ scholar:
 # Display different badges withs stats for your publications
 # Customize badge behavior in _layouts/bib.liquid
 enable_publication_badges:
-  altmetric: true # Altmetric badge (Customization options: https://badge-docs.altmetric.com/index.html)
-  dimensions: true # Dimensions badge (Customization options: https://badge.dimensions.ai/)
-  google_scholar: true # Google Scholar badge (https://scholar.google.com/intl/en/scholar/citations.html)
-  inspirehep: true # Inspire HEP badge (https://help.inspirehep.net/knowledge-base/citation-metrics/)
+  altmetric: false # Altmetric badge (Customization options: https://badge-docs.altmetric.com/index.html)
+  dimensions: false # Dimensions badge (Customization options: https://badge.dimensions.ai/)
+  google_scholar: false # Google Scholar badge (https://scholar.google.com/intl/en/scholar/citations.html)
+  inspirehep: false # Inspire HEP badge (https://help.inspirehep.net/knowledge-base/citation-metrics/)
 
 # Filter out certain bibtex entry keywords used internally from the bib output
 filtered_bibtex_keywords:
@@ -456,13 +440,13 @@ enable_cronitor_analytics: false # enables cronitor RUM analytics
 enable_pirsch_analytics: false # enables Pirsch analytics (https://pirsch.io/)
 enable_google_verification: false # enables google site verification
 enable_bing_verification: false # enables bing site verification
-enable_masonry: true # enables automatic project cards arrangement
-enable_math: true # enables math typesetting (uses MathJax)
+enable_masonry: false # enables automatic project cards arrangement
+enable_math: false # enables math typesetting (uses MathJax)
 enable_tooltips: false # enables automatic tooltip links generated for each section titles on pages and posts
 enable_darkmode: true # enables switching between light/dark modes
 enable_navbar_social: false # enables displaying social links in the navbar on the about page
 enable_project_categories: true # enables categorization of projects into multiple categories
-enable_medium_zoom: true # enables image zoom feature (as on medium.com)
+enable_medium_zoom: false # enables image zoom feature (as on medium.com)
 enable_progressbar: true # enables a horizontal progress bar linked to the vertical scroll position
 enable_video_embedding: false # enables video embedding for bibtex entries. If false, the button opens the video link in a new window.
 

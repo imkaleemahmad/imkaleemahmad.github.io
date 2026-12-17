@@ -15,30 +15,31 @@ layout: default
   </header>
 
   <article>
-    {% if page.profile %}
-      <div class="profile float-{% if page.profile.align == 'left' %}left{% else %}right{% endif %}">
-        {% if page.profile.image %}
-          {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
-          {% if page.profile.image_circular %}
-            {% assign profile_image_class = 'img-fluid z-depth-1 rounded-circle' %}
-          {% else %}
-            {% assign profile_image_class = 'img-fluid z-depth-1
-      rounded' %}
+    <div class="about-hero{% if page.profile and page.profile.align == 'right' %} about-hero-reverse{% endif %}">
+      {% if page.profile %}
+        <div class="profile">
+          {% if page.profile.image %}
+            {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
+            {% if page.profile.image_circular %}
+              {% assign profile_image_class = 'img-fluid z-depth-1 rounded-circle' %}
+            {% else %}
+              {% assign profile_image_class = 'img-fluid z-depth-1 rounded' %}
+            {% endif %}
+            {% capture sizes %}(min-width: 768px) 220px, 180px{% endcapture %}
+            {% capture profile_alt %}{{ site.first_name }} {{ site.last_name }}{% endcapture %}
+            {%
+              include figure.liquid loading="eager" path=profile_image_path class=profile_image_class sizes=sizes alt=profile_alt
+              cache_bust=true
+            %}
           {% endif %}
-          {% capture sizes %}(min-width: {{site.max_width}}) {{ site.max_width | minus: 30 | times: 0.3}}px, (min-width: 576px)
-      30vw, 95vw"{% endcapture %}
-          {%
-            include figure.liquid loading="eager" path=profile_image_path class=profile_image_class sizes=sizes alt=page.profile.image
-            cache_bust=true
-          %}
-        {% endif %}
-        {% if page.profile.more_info %}
-          <div class="more-info">{{ page.profile.more_info }}</div>
-        {% endif %}
-      </div>
-    {% endif %}
+          {% if page.profile.more_info %}
+            <div class="more-info">{{ page.profile.more_info }}</div>
+          {% endif %}
+        </div>
+      {% endif %}
 
-    <div class="clearfix">{{ content }}</div>
+      <div class="about-bio">{{ content }}</div>
+    </div>
 
     <!-- News -->
     {% if page.news and site.announcements.enabled %}
@@ -71,6 +72,56 @@ layout: default
         <div class="contact-icons">{% include social.liquid %}</div>
 
         <div class="contact-note">{{ site.contact_note }}</div>
+
+        <div class="live-time-wrapper">
+          <div class="live-time-widget" aria-label="Local time in Gyeongsan, South Korea" aria-live="off">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span class="live-location">Gyeongsan, South Korea</span>
+            <span class="live-sep" id="live-kst-date-sep" aria-hidden="true" hidden>&middot;</span>
+            <span class="live-date" id="live-kst-date" hidden></span>
+            <span class="live-sep" id="live-kst-clock-sep" aria-hidden="true" hidden>&middot;</span>
+            <time class="live-clock" id="live-kst-clock" hidden></time>
+            <span class="live-tz">KST (UTC+9)</span>
+          </div>
+        </div>
+        <script>
+          (function () {
+            var dateEl = document.getElementById("live-kst-date");
+            var dateSepEl = document.getElementById("live-kst-date-sep");
+            var clockEl = document.getElementById("live-kst-clock");
+            var clockSepEl = document.getElementById("live-kst-clock-sep");
+            if (!clockEl || typeof Intl === "undefined" || !Intl.DateTimeFormat) return;
+
+            var dateFmt = new Intl.DateTimeFormat("en-US", {
+              timeZone: "Asia/Seoul",
+              weekday: "short",
+              month: "short",
+              day: "numeric",
+            });
+            var timeFmt = new Intl.DateTimeFormat("en-US", {
+              timeZone: "Asia/Seoul",
+              hour: "2-digit",
+              minute: "2-digit",
+              second: "2-digit",
+              hourCycle: "h23",
+            });
+
+            if (dateEl) dateEl.hidden = false;
+            if (dateSepEl) dateSepEl.hidden = false;
+            clockEl.hidden = false;
+            if (clockSepEl) clockSepEl.hidden = false;
+
+            function tick() {
+              var now = new Date();
+              if (dateEl) dateEl.textContent = dateFmt.format(now);
+              clockEl.textContent = timeFmt.format(now);
+              clockEl.setAttribute("datetime", now.toISOString());
+              setTimeout(tick, 1000 - (now.getTime() % 1000));
+            }
+
+            tick();
+          })();
+        </script>
       </div>
     {% endif %}
 

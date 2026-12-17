@@ -3,10 +3,11 @@ layout: about
 title: About
 permalink: /
 subtitle: "\"Innovatio Ad Futurum - (Innovation for the Future).\""
+seo_description: Kaleem Ahmad — M.S. student and Research Assistant at WINLab, Yeungnam University. Research in computer vision, medical imaging, biomedical signal processing, multimodal learning, and trustworthy, efficient AI for healthcare.
 
 profile:
   align: left
-  image: new1.jpeg
+  image: Picture_Square.jpg
   image_circular: True # crops the image to make it circular
   # more_info: >
   #   <p>555 your office number</p>
@@ -19,6 +20,11 @@ selected_papers: true # includes a list of papers marked as "selected={true}"
 social: true # includes social icons at the bottom of the page
 ---
 
-I am currently pursuing a Master's degree in Information and Communication Engineering from Yeungnam University, South Korea, building upon my Bachelor's degree in Computer Science. My bachelor’s thesis focused on multimodal generative artificial intelligence for imaging tasks such as detection, segmentation, transformation, and interpretation. My passion for computer vision, data science, big data, and artificial intelligence has shaped my academic and professional journey, motivating me to become both a passionate researcher and a productive developer.
+I am an M.S. student in Information and Communication Engineering and a Research Assistant at [WINLab](https://win.yu.ac.kr/), Yeungnam University, South Korea, advised by [Prof. Sung Won Kim](https://swon.yu.ac.kr/). I hold a B.S. in Computer Science, with over three years of experience in industry and over two years in academia.
 
-My research interests include computer vision, medical imaging, generative artificial intelligence, multimodality, and large language and vision models. I am particularly keen to explore how state-of-the-art and emerging technologies can be applied to address real-world challenges in healthcare and other areas that benefit humanity. Through ongoing research and advanced study, I aim to contribute to the development of intelligent, explainable, and human-centered AI systems that foster innovation and create a positive impact in the world.
+**Research Interests**
+
+- Computer Vision & Medical Imaging
+- Biomedical Signal Processing
+- Multimodal Learning
+- Trustworthy & Efficient Healthcare AI

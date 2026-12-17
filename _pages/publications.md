@@ -2,7 +2,7 @@
 layout: page
 permalink: /publications/
 title: Publications
-# description: Peer-reviewed and preprint publications in computer vision, generative AI, and medical imaging.
+seo_description: Peer-reviewed conference papers and preprints by Kaleem Ahmad in biomedical signal processing, medical imaging, edge AI, and multimodal generative AI.
 nav: true
 nav_order: 2
 ---

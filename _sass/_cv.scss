@@ -6,6 +6,19 @@ div.container-link-button {
   margin-right: 0.5rem;
 }
 
+.cv .badge.danger-color-dark {
+  background-color: var(--global-theme-color) !important;
+  color: #ffffff !important;
+}
+
+.cv-request-note {
+  text-align: center;
+  margin-top: 2rem;
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--global-text-color-light);
+}
+
 table.table-cv {
   background-color: transparent !important;
 }

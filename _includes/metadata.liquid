@@ -21,27 +21,31 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <title>
-  {% if site.title == 'blank' %}
-    {% capture title %}{{ author_name }}{% endcapture %}
-  {% else %}
-    {% capture title %}{{ site.title }}{% endcapture %}
-  {% endif %}
-  {% if page.url == '/blog/index.html' %}
+  {%- if site.title == 'blank' -%}
+    {%- capture title -%}{{ author_name }}{%- endcapture -%}
+  {%- else -%}
+    {%- capture title -%}{{ site.title }}{%- endcapture -%}
+  {%- endif -%}
+  {%- if page.url == '/blog/index.html' -%}
     {{ page.title }} | {{ title }}
-  {% elsif page.title != 'blank' and page.url != '/' %}
-    {% if page.title == null or page.title == '' %}
+  {%- elsif page.title != 'blank' and page.url != '/' -%}
+    {%- if page.title == null or page.title == '' -%}
       {{ page.date | date: '%Y' }} | {{ title }}
-    {% else %}
+    {%- else -%}
       {{ page.title }} | {{ title }}
-    {% endif %}
-  {% else %}
+    {%- endif -%}
+  {%- else -%}
     {{ title }}
-  {% endif %}
+  {%- endif -%}
 </title>
+{% assign meta_description = page.seo_description | default: page.description | default: site.description | strip | replace: "\n", " " %}
 <meta name="author" content="{{ author_name }}">
-<meta name="description" content="{% if page.description %}{{ page.description }}{% else %}{{ site.description }}{% endif %}">
+<meta name="description" content="{{ meta_description | escape }}">
 {% if page.keywords or site.keywords %}
-  <meta name="keywords" content="{% if page.keywords %}{{ page.keywords }}{% else %}{{ site.keywords }}{% endif %}">
+  <meta name="keywords" content="{% if page.keywords %}{{ page.keywords | strip | escape }}{% else %}{{ site.keywords | strip | escape }}{% endif %}">
+{% endif %}
+{% if page.url == '/404.html' %}
+  <meta name="robots" content="noindex">
 {% endif %}
 
 {% assign is_blog_post = false %}
@@ -52,23 +56,37 @@
 {% endif %}
 
 {% if site.serve_og_meta %}
+  {% assign og_title = title %}
+  {% if page.url != '/' and page.title != blank and page.title != 'blank' %}
+    {% capture og_title %}{{ page.title }} | {{ title }}{% endcapture %}
+  {% endif %}
+  {% assign raw_og_image = page.og_image | default: site.og_image %}
+  {% assign resolved_og_image = "" %}
+  {% if raw_og_image and raw_og_image != "" %}
+    {% if raw_og_image contains '://' %}
+      {% assign resolved_og_image = raw_og_image %}
+    {% else %}
+      {% assign resolved_og_image = raw_og_image | absolute_url %}
+    {% endif %}
+  {% endif %}
   <!-- OpenGraph -->
   <meta property="og:site_name" content="{{ title }}">
   <meta property="og:type" content="{% if is_blog_post %}article{% else %}website{% endif %}">
-  <meta property="og:title" content="{% if page.title %}{{ title }} | {{ page.title }}{% else %}{{ title }}{% endif %}">
+  <meta property="og:title" content="{{ og_title | escape }}">
   <meta property="og:url" content="{{ page.url | prepend: site.baseurl | prepend: site.url | remove_first: 'index.html' }}">
-  <meta property="og:description" content="{% if page.description %}{{ page.description }}{% else %}{{ site.description }}{% endif %}">
-  {% if page.og_image or site.og_image %}
-    <meta property="og:image" content="{% if page.og_image %}{{ page.og_image }}{% else %}{{ site.og_image }}{% endif %}">
+  <meta property="og:description" content="{{ meta_description | escape }}">
+  {% if resolved_og_image != "" %}
+    <meta property="og:image" content="{{ resolved_og_image }}">
+    <meta property="og:image:alt" content="{{ author_name | escape }}">
   {% endif %}
   <meta property="og:locale" content="{{ site.lang }}">
 
   <!-- Twitter card -->
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="{% if page.title %}{{ page.title }}{% else %}{{ title }}{% endif %}">
-  <meta name="twitter:description" content="{% if page.description %}{{ page.description }}{% else %}{{ site.description }}{% endif %}">
-  {% if page.og_image or site.og_image %}
-    <meta name="twitter:image" content="{% if page.og_image %}{{ page.og_image }}{% else %}{{ site.og_image }}{% endif %}">
+  <meta name="twitter:title" content="{{ og_title | escape }}">
+  <meta name="twitter:description" content="{{ meta_description | escape }}">
+  {% if resolved_og_image != "" %}
+    <meta name="twitter:image" content="{{ resolved_og_image }}">
   {% endif %}
   {% if site.x_username %}
     <meta name="twitter:site" content="@{{ site.x_username }}">
@@ -228,9 +246,9 @@
             "name": "{{ author_name }}"
         },
         "url": "{{ page.url | prepend: site.baseurl | prepend: site.url }}",
-        "@type": "{% if is_blog_post %}BlogPosting{% else %}WebSite{% endif %}",
-        "description": "{% if page.description %}{{ page.description }}{% else if site.description %}{{ site.description }}{% endif %}",
-        "headline": "{% if page.title %}{{ page.title }}{% else %}{{ site.title }}{% endif %}",
+        "@type": "{% if is_blog_post %}BlogPosting{% elsif page.url == '/' %}WebSite{% else %}WebPage{% endif %}",
+        "description": {{ meta_description | jsonify }},
+        "headline": {{ og_title | jsonify }},
         {% if sameaslinks != blank %}
         "sameAs": {{ sameaslinks }},
         {% endif %}

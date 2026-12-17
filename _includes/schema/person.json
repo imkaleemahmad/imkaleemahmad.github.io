@@ -1,24 +1,27 @@
 <script type="application/ld+json">
 {
-  "@context":"https://schema.org",
-  "@type":"Person",
-  "name":"{{ site.first_name }} {{ site.last_name }}",
-  "jobTitle":"Data & AI Engineer",
-  "description": {{ site.description | jsonify }},
-  "email":"mailto:{{ site.email }}",
-  "url":"{{ site.url }}",
-  "image":"{{ site.og_image | default: '/assets/img/og/site-card.jpg' | relative_url }}",
-  "affiliation":[
-    {"@type":"Organization","name":"Demolytics Ltd"},
-    {"@type":"CollegeOrUniversity","name":"University of Bradford"},
-    {"@type":"CollegeOrUniversity","name":"The University of Agriculture, Peshawar"}
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "{{ site.first_name }} {{ site.last_name }}",
+  "jobTitle": "M.S. Student & Research Assistant",
+  "description": {{ site.description | strip | jsonify }},
+  "email": "mailto:{{ site.email }}",
+  "url": "{{ '/' | absolute_url }}",
+  "image": "{{ site.og_image | default: '/assets/img/Picture_Square.jpg' | absolute_url }}",
+  "affiliation": [
+    { "@type": "ResearchOrganization", "name": "WINLab, Yeungnam University", "url": "https://win.yu.ac.kr/" },
+    { "@type": "CollegeOrUniversity", "name": "Yeungnam University", "url": "https://www.yu.ac.kr/" }
   ],
-  "sameAs":[
+  "alumniOf": {
+    "@type": "CollegeOrUniversity",
+    "name": "The University of Agriculture, Peshawar"
+  },
+  "sameAs": [
     "https://github.com/{{ site.github_username }}",
     "https://www.linkedin.com/in/{{ site.linkedin_username }}",
     "https://scholar.google.com/citations?user={{ site.scholar_userid }}",
+    "https://orcid.org/{{ site.orcid_id }}",
     "https://www.researchgate.net/profile/{{ site.research_gate_profile | replace: ' ', '-' }}"
   ]
 }
 </script>
-
