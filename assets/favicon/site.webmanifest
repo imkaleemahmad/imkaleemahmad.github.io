@@ -1,0 +1,19 @@
+{
+  "name": "Kaleem Ahmad",
+  "short_name": "Kaleem Ahmad",
+  "icons": [
+    {
+      "src": "/assets/favicon/favicon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/favicon/favicon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "theme_color": "#2698ba",
+  "background_color": "#1c1c1d",
+  "display": "standalone"
+}
